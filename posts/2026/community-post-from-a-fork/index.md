@@ -19,7 +19,7 @@ images:
 
 This is an example post for community authors, and it is also the guide. If you have written a post for percona.com/blog but have never opened a pull request, start here. It assumes no Git experience.
 
-If you are a Perconian, you do not need any of the fork steps. You work right in the repository. Read the [example post for Perconians](https://github.com/dbazhenov/percona-test-blog-repo/tree/main/posts/2026/how-a-perconian-publishes) instead.
+If you are a Perconian, you do not need any of the fork steps. You work right in the repository. Read the [example post for Perconians](https://github.com/fhanapercona/percona-test-blog-repo/tree/main/posts/2026/how-a-perconian-publishes) instead.
 
 ## How it works
 
@@ -33,7 +33,7 @@ The blog lives in a GitHub repository. You cannot change it directly, and that i
 6. Commit the files and push them to your fork.
 7. Open a pull request from your fork to the blog repository.
 8. Reviewers read the post. You push fixes to the same branch.
-9. After three approvals the post is merged and published on percona.com.
+9. After review, the blog team merges the post, and it is published on percona.com.
 
 The same steps as a diagram:
 
@@ -47,7 +47,7 @@ flowchart TD
   F --> G[Reviewers leave comments]
   G --> H[You push fixes to the same branch]
   H --> G
-  G --> I[Three approvals, merged, published on percona.com]
+  G --> I[Reviewed, merged, published on percona.com]
 ```
 
 It looks like a lot, but most of it is a one-time setup. Your second post starts at step 4.
@@ -63,9 +63,9 @@ It looks like a lot, but most of it is a one-time setup. Your second post starts
 
 You do not have to type all of this yourself. AI coding agents such as Cursor and Claude Code are good at exactly this kind of setup: they can install Git, create an SSH key, clone your fork, and turn your draft into a post file. The repository has notes for agents, so they know where files go and which rules to follow.
 
-The easiest start is to give the agent a link to this post or to the [blog repository](https://github.com/dbazhenov/percona-test-blog-repo), and your draft:
+The easiest start is to give the agent a link to this post or to the [blog repository](https://github.com/fhanapercona/percona-test-blog-repo), and your draft:
 
-- "Here is how to publish a community post on the Percona blog: https://github.com/dbazhenov/percona-test-blog-repo. Help me publish my draft from ~/Downloads/post.docx."
+- "Here is how to publish a community post on the Percona blog: https://github.com/fhanapercona/percona-test-blog-repo. Help me publish my draft from ~/Downloads/post.docx."
 
 The agent reads the instructions and walks you through the rest. You can also ask for one step at a time, in plain words:
 
@@ -77,7 +77,7 @@ Read what the agent is about to run before you say yes. And never paste your pri
 
 ## Step 1. Fork the repository
 
-Open the [blog repository](https://github.com/dbazhenov/percona-test-blog-repo) and press **Fork** in the top right corner. Keep the suggested name and press **Create fork**.
+Open the [blog repository](https://github.com/fhanapercona/percona-test-blog-repo) and press **Fork** in the top right corner. Keep the suggested name and press **Create fork**.
 
 You now have `github.com/<your-username>/percona-test-blog-repo`. It is yours: you can push to it, break it, and fix it, and nothing happens to the blog.
 
@@ -123,7 +123,7 @@ cd percona-test-blog-repo
 Then tell Git where the original blog repository is. You will need that later to keep your fork up to date:
 
 ```bash
-git remote add upstream https://github.com/dbazhenov/percona-test-blog-repo.git
+git remote add upstream https://github.com/fhanapercona/percona-test-blog-repo.git
 ```
 
 ## Step 4. Create a branch
@@ -138,9 +138,9 @@ git switch -c blog/replication-lag-pt-heartbeat
 
 Your post goes into its own folder, `posts/<year>/<post-name>/index.md`, with its pictures next to it. If this is your first post, you also add an author page, `authors/<name-surname>/index.md`, with your portrait next to it.
 
-Community posts set `origin: community` in the front matter, and your author page sets `type: community`. This post is a first post too, so its pull request adds both: the post in `posts/2026/community-post-from-a-fork/` and the author page in [`authors/mateo-alvarez/`](https://github.com/dbazhenov/percona-test-blog-repo/tree/main/authors/mateo-alvarez), with a square portrait next to it.
+Community posts set `origin: community` in the front matter, and your author page sets `type: community`. This post is a first post too, so its pull request adds both: the post in `posts/2026/community-post-from-a-fork/` and the author page in [`authors/mateo-alvarez/`](https://github.com/fhanapercona/percona-test-blog-repo/tree/main/authors/mateo-alvarez), with a square portrait next to it.
 
-The [example post for Perconians](https://github.com/dbazhenov/percona-test-blog-repo/tree/main/posts/2026/how-a-perconian-publishes) explains every field, how to choose categories and tags, and which formatting you can use. Everything there applies to you too, except the part about working without a fork. This post is also a working example: look at its folder in the repository.
+The [example post for Perconians](https://github.com/fhanapercona/percona-test-blog-repo/tree/main/posts/2026/how-a-perconian-publishes) explains every field, how to choose categories and tags, and which formatting you can use. Everything there applies to you too, except the part about working without a fork. This post is also a working example: look at its folder in the repository.
 
 If you have an AI agent open, this is the step to hand over: give it your draft and ask it to prepare the post.
 
@@ -160,7 +160,7 @@ git push -u origin blog/replication-lag-pt-heartbeat
 
 Open your fork on GitHub. A yellow bar says your branch had recent pushes. Press **Compare & pull request**.
 
-Check the top of the page: the base should be `dbazhenov/percona-test-blog-repo` and `main`, and the head should be your fork and your branch. Give the pull request the title of your post, and fill in the short template: who the post is for, and anything that is missing, such as a cover.
+Check the top of the page: the base should be `fhanapercona/percona-test-blog-repo` and `main`, and the head should be your fork and your branch. Give the pull request the title of your post, and fill in the short template: who the post is for, and anything that is missing, such as a cover.
 
 Leave **Allow edits by maintainers** checked. Then the blog team can fix a typo in your branch without asking you to do it.
 
@@ -182,7 +182,7 @@ git push
 
 The pull request and the preview update on their own. You do not need to open a new pull request.
 
-After three approvals, the post is merged and published on percona.com. You do not need to do anything for that.
+After review, the blog team merges the post, and it is published on percona.com. You do not need to do anything for that.
 
 ## Your next post
 

@@ -10,12 +10,10 @@ Four example posts show the whole thing. Each one is also a guide.
 
 | Example | For | What is in it |
 | --- | --- | --- |
-| [How a Perconian publishes a post](https://apps.percona.community/blog-prototype/how-a-perconian-publishes/) ([source](posts/2026/how-a-perconian-publishes/index.md)) | Perconians | The whole process: the post file, front matter, categories and tags, the preview, review, changing a published post, and every formatting element. |
-| [Your first community post, from a fork](https://apps.percona.community/blog-prototype/community-post-from-a-fork/) ([source](posts/2026/community-post-from-a-fork/index.md)) | Community authors | Forking the repository, an SSH key, cloning, branches, pushing, and how an AI agent can do most of it. Written for people new to Git. |
-| [Example post](https://apps.percona.community/blog-prototype/example-post/) ([source](posts/2026/example-post/index.md)) | Everyone | A short tour of the Markdown a post can use: headings, lists, a table, code, a diagram, images. |
-| [Demo pull request](https://github.com/dbazhenov/percona-test-blog-repo/pull/6) | Everyone | A post pull request that stays open on purpose: the preview comment, the checks, and the files a first post adds. |
-
-The published examples are on the demo WordPress blog: [apps.percona.community/blog-prototype](https://apps.percona.community/blog-prototype/). Posts merged in this repository appear there the same way they will on percona.com/blog.
+| [How a Perconian publishes a post](posts/2026/how-a-perconian-publishes/index.md) | Perconians | The whole process: the post file, front matter, categories and tags, the preview, review, changing a published post, and every formatting element. |
+| [Your first community post, from a fork](posts/2026/community-post-from-a-fork/index.md) | Community authors | Forking the repository, an SSH key, cloning, branches, pushing, and how an AI agent can do most of it. Written for people new to Git. |
+| [Example post](posts/2026/example-post/index.md) | Everyone | A short tour of the Markdown a post can use: headings, lists, a table, code, a diagram, images. |
+| [Example pull request](https://github.com/fhanapercona/percona-test-blog-repo/pull/5) | Everyone | A post pull request from start to merge: the files of a first post with a new author page, the check, and the preview comment. |
 
 ## How it works
 
@@ -23,15 +21,15 @@ The published examples are on the demo WordPress blog: [apps.percona.community/b
 2. Open a pull request with the post, yourself or with an AI agent.
 3. The first comment on the pull request links to a preview of the post.
 4. Reviewers leave comments. You push fixes to the same branch, and the preview updates.
-5. After three approvals the pull request is merged.
-6. The post is sent to WordPress and published on percona.com/blog.
+5. After review, the blog team merges the pull request.
+6. GitHub sends the post to WordPress: the author profile, the images and the post. It appears on percona.com/blog.
 
 ```mermaid
 flowchart LR
   A[Write the post] --> B[Open a pull request]
   B --> C[Preview link in the first comment]
   C --> D[Review and fixes]
-  D --> E[Three approvals, merge]
+  D --> E[Review, merge]
   E --> F[Published on percona.com/blog]
 ```
 
@@ -51,25 +49,26 @@ Everything else is the same: the files, the review, the preview, and the publish
 
 The easiest way is to give your agent a link to this repository and your draft:
 
-> Here is how to publish on the Percona blog: https://github.com/dbazhenov/percona-test-blog-repo. Help me publish my draft from ~/Downloads/post.docx.
+> Here is how to publish on the Percona blog: https://github.com/fhanapercona/percona-test-blog-repo. Help me publish my draft from ~/Downloads/post.docx.
 
 Cursor, Claude Code, and similar agents read [AGENTS.md](AGENTS.md) (Claude Code through [CLAUDE.md](CLAUDE.md)). It tells them where the files go, which rules to follow, and what not to touch. They prepare the post and the pull request; people still review and merge it.
 
 ## Review and publishing
 
-- A post is merged after **three approvals** from people who know the subject. If you know them, ask them to review. If not, wait: the blog team finds reviewers.
+- A post is merged after review by people who know the subject. If you know them, ask them to review. If not, wait: the blog team finds reviewers.
 - If nobody picks a post up, or a reviewer declines it, close the pull request and try another post.
-- After the merge, the post is published automatically. The publication date is set at that moment. It is not the date in the file.
+- After the merge, the post is sent to WordPress automatically. The publication date is set when the post goes live. It is not the date in the file.
 - For the first few days after publication, a fix to the post goes through a new pull request, on a branch named `fix/<post-id>`.
-- After that, the blog team may polish the post in WordPress, and the repository no longer updates it. To change it, [open an issue](https://github.com/dbazhenov/percona-test-blog-repo/issues/new).
+- After that, the blog team may polish the post in WordPress. From the first edit in WordPress, the repository no longer updates that post. To change it, [open an issue](https://github.com/fhanapercona/percona-test-blog-repo/issues/new).
 
 ## For the blog team
 
 - **Review** happens in pull requests. The preview link is in the first comment. Approve with a review, not with a comment.
-- **Merge** after three approvals. Publishing starts on its own; watch it in [Actions → Feed](https://github.com/dbazhenov/percona-test-blog-repo/actions/workflows/feed.yml).
-- **Publish again by hand** from Actions → Feed → Run workflow, for example after a direct fix on `main`. A plain push to `main` does not publish.
-- **Stop updates from git** for a post you edited in WordPress: open it in the editor and check *Block updates from git*. Later changes in the repository will not overwrite it.
-- **Categories** come from [`tools/data/wp-categories.txt`](tools/data/wp-categories.txt). A new category has to exist in WordPress first, then be added there.
+- **Merge** after review. Publishing starts on its own; watch it in [Actions → Publish to WordPress (API)](https://github.com/fhanapercona/percona-test-blog-repo/actions/workflows/wp-api-publish.yml). The branch is deleted after the merge.
+- **Publish again by hand** from Actions → Publish to WordPress (API) → Run workflow. Give post ids, or leave them empty for every post. *Dry run* shows what would change and writes nothing.
+- **Edits in WordPress win.** Once a post is edited in WordPress, later changes in the repository skip it, and the publish log says `skipped`.
+- **Take a post down** with `draft: true` in a pull request. The post goes back to draft in WordPress. Deleting the file does not remove the post.
+- **Categories** come from [`tools/data/wp-categories.txt`](https://github.com/fhanapercona/percona-test-blog-repo/blob/tools/tools/data/wp-categories.txt) on the `tools` branch. A new category has to exist in WordPress first, then be added there.
 
 ## What is in this repository
 
@@ -79,14 +78,16 @@ Cursor, Claude Code, and similar agents read [AGENTS.md](AGENTS.md) (Claude Code
 | [`authors/`](authors/) | Author pages: `authors/<name-surname>/index.md` with a square portrait. |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | All the rules for a post in one place: fields, categories, tags, images, checks. |
 | [`AGENTS.md`](AGENTS.md) | Instructions for AI agents. |
-| `tools/` | The build and the preview. Authors do not need to touch it. |
-| `.github/` | The workflows that check, preview, and publish. |
+| [`tools` branch](https://github.com/fhanapercona/percona-test-blog-repo/tree/tools) | The build, the check, the preview and the WordPress publisher. It lives on its own branch; authors do not touch it. |
+| `.github/` | The workflows. They fetch the `tools` branch, then check, preview, and publish. |
 
 ## Preview on your computer
 
 The pull request preview is enough for most authors. To see a post before you open a pull request, install [Hugo](https://gohugo.io/) 0.168 or newer and Python 3, then from the repository folder:
 
 ```bash
+git fetch https://github.com/fhanapercona/percona-test-blog-repo.git tools
+git archive FETCH_HEAD tools | tar -x   # puts the tooling in tools/ (git ignores it here)
 make -C tools serve    # preview at http://localhost:1314/ , drafts included
 make -C tools check    # the same check the pull request runs
 ```
