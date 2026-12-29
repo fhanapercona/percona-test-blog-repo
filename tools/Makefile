@@ -1,4 +1,4 @@
-.PHONY: build check package serve preview
+.PHONY: build check serve preview
 
 ROOT := $(abspath $(dir $(lastword $(MAKEFILE_LIST)))/..)
 HUGO ?= hugo
@@ -10,9 +10,6 @@ build:
 
 check: build
 	python3 $(ROOT)/tools/scripts/check-feed.py $(ROOT)/tools/public/wordpress.json
-
-package: build
-	python3 $(ROOT)/tools/scripts/package-feed.py
 
 serve:
 	$(HUGO) $(HUGO_FLAGS) server -D --disableFastRender --renderToMemory --bind 127.0.0.1 --port 1314 --baseURL http://localhost:1314/ --appendPort=false --cacheDir $(HUGO_CACHE)
