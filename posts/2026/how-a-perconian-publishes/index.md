@@ -26,7 +26,7 @@ A post goes from your draft to percona.com in a few steps:
 2. Open a pull request in this repository yourself, or ask an AI agent to turn your draft into one.
 3. Open the preview. The first comment on the pull request links to it, so you can see how the post will look on the blog.
 4. Wait for review. Reviewers read the post and leave comments. You answer them and push fixes to the same branch, and the preview updates.
-5. After three approvals, the pull request is merged.
+5. After review, the blog team merges the pull request.
 6. GitHub Actions builds the post and asks percona.com to import it. The post is published.
 7. The publication date is written into your post file, so the repository and the site agree.
 
@@ -39,7 +39,7 @@ flowchart TD
   C --> D[Reviewers read the post and leave comments]
   D --> E[You push fixes to the same branch]
   E --> D
-  D --> F[Three approvals, and the pull request is merged]
+  D --> F[Reviewed, and the pull request is merged]
   F --> G[GitHub Actions builds the post and asks percona.com to import it]
   G --> H[The post is published on percona.com]
   H --> I[The publication date is written into your post]
@@ -78,11 +78,11 @@ The title from the front matter is shown at the top of the page as the post head
 
 ## Where to put the files
 
-Perconians work right in this repository, without a fork. The Perconians group is added to the repository, so you can create a branch here and push to it. If you cannot push yet, ask the blog team to add you. Community authors do not have that access and work from a fork. The [community example post](https://github.com/dbazhenov/percona-test-blog-repo/tree/main/posts/2026/community-post-from-a-fork) walks through it step by step.
+Perconians work right in this repository, without a fork. The Perconians group is added to the repository, so you can create a branch here and push to it. If you cannot push yet, ask the blog team to add you. Community authors do not have that access and work from a fork. The [community example post](https://github.com/fhanapercona/percona-test-blog-repo/tree/main/posts/2026/community-post-from-a-fork) walks through it step by step.
 
 Create a branch from `main` and name it after the post: `blog/` plus the post's `id`. This post lives on `blog/how-a-perconian-publishes`. A fix to a published post goes on `fix/` plus the `id`, for example `fix/how-a-perconian-publishes`. Use lowercase words with hyphens, without dates or your name. Then anyone looking at the list of branches can tell which post each one is about.
 
-The easiest start is a recent post in [`posts/`](https://github.com/dbazhenov/percona-test-blog-repo/tree/main/posts): copy its folder, rename it, and replace the text, the pictures, and the fields with your own. Give it a new `id` and `slug`, or it will clash with the post you copied. Real posts show how everything fits together better than any template.
+The easiest start is a recent post in [`posts/`](https://github.com/fhanapercona/percona-test-blog-repo/tree/main/posts): copy its folder, rename it, and replace the text, the pictures, and the fields with your own. Give it a new `id` and `slug`, or it will clash with the post you copied. Real posts show how everything fits together better than any template.
 
 A post with pictures is a folder: `posts/<year>/<name>/index.md`, with the image files next to `index.md`. In the text you link a picture by its filename, as this post does with `steps.png`. A post with no pictures can be one file, `posts/<year>/<name>.md`. Do not put a date in the name.
 
@@ -186,9 +186,11 @@ The pull request also checks the files. If something is wrong, such as a missing
 
 ### A preview on your computer
 
-If you want to see the post before you open a pull request, build it locally. You need [Hugo](https://gohugo.io/) 0.168 or newer. From the repository folder, run:
+If you want to see the post before you open a pull request, build it locally. You need [Hugo](https://gohugo.io/) 0.168 or newer. The build tooling lives on the `tools` branch, so get it first, then start the preview from the repository folder:
 
 ```bash
+git fetch https://github.com/fhanapercona/percona-test-blog-repo.git tools
+git archive FETCH_HEAD tools | tar -x
 make -C tools serve
 ```
 
@@ -204,7 +206,7 @@ It catches the same problems as the Feed check. It does not read the writing.
 
 ## What happens on the pull request
 
-If you know two or three people who know the subject, ask them to review the pull request. If you do not, just wait: the blog team watches new pull requests and will find reviewers. It is merged after three approvals. If nobody picks it up, or a reviewer declines it, close it and try another post.
+If you know two or three people who know the subject, ask them to review the pull request. If you do not, just wait: the blog team watches new pull requests and will find reviewers. The blog team merges it after review. If nobody picks it up, or a reviewer declines it, close it and try another post.
 
 While the pull request is open, you edit the post the same way you wrote it. Change the file, commit, and push to the same branch. The preview is rebuilt, and reviewers see the new version in the same pull request. Answer a reviewer's comment, or resolve it once it is fixed.
 
@@ -212,14 +214,16 @@ Two workflows run on the pull request.
 
 **Preview comment** posts one comment with a link to your post on the preview site. Each new commit on the same branch rebuilds the preview. The preview shows how the post will look. It is not published. Render deletes it when the pull request is merged or closed.
 
-**Feed** checks the files while the pull request is open, and publishes when it is merged. Publishing sets the publication date, updates the `feed` branch, and asks WordPress to import the post. Do not commit to `feed` yourself. A maintainer can also publish by hand from Actions, Feed, Run workflow. A regular push to `main` publishes nothing.
+**Feed** checks the files while the pull request is open.
+
+After the merge, **Publish to WordPress (API)** sends the post to WordPress: it creates or updates your author profile, uploads the images, and creates or updates the post. A maintainer can also run it by hand from Actions, with a dry run that changes nothing.
 
 | Workflow | Runs when | Does |
 | --- | --- | --- |
 | Preview comment | The pull request is opened or updated | Comments with a link to the preview |
 | Feed | The pull request is opened or updated | Checks the files |
-| Feed | The pull request is merged | Publishes the post |
-| Feed, Run workflow | A maintainer starts it | Publishes `main` again |
+| Publish to WordPress (API) | The pull request is merged | Sends the changed posts to WordPress |
+| Publish to WordPress (API), Run workflow | A maintainer starts it | Sends chosen posts again, or shows a dry run |
 
 ## Changing a published post
 
@@ -231,9 +235,9 @@ After a few days, SEO and content specialists may polish the post. They do not r
 - add a call to action at the end
 - adjust headings so search engines and readers understand them better
 
-They make these changes in the WordPress admin panel, not in the repository. If the repository could still update the post, the next import would overwrite their work. So once the post has been polished, editing it through the repository is locked.
+They make these changes in the WordPress admin panel, not in the repository. From their first edit in WordPress, the repository no longer updates the post, so their work is never overwritten.
 
-You can still ask for a change. [Open an issue](https://github.com/dbazhenov/percona-test-blog-repo/issues/new) in this repository, link the post, and describe what should change and why. The team will make the change in WordPress.
+You can still ask for a change. [Open an issue](https://github.com/fhanapercona/percona-test-blog-repo/issues/new) in this repository, link the post, and describe what should change and why. The team will make the change in WordPress.
 
 ## Formatting examples
 
@@ -270,7 +274,7 @@ A checklist:
 
 - [x] Cover, 1200×630
 - [x] Author page
-- [ ] Three approvals
+- [ ] Reviewed and approved
 
 A table:
 
