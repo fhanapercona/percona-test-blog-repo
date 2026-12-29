@@ -66,7 +66,7 @@ To take a published post down, set `draft: true` and keep the file. Deleting the
 
 ## Categories
 
-Copy the name exactly. The list lives in [`tools/data/wp-categories.txt`](tools/data/wp-categories.txt).
+Copy the name exactly. The list lives in [`tools/data/wp-categories.txt`](https://github.com/fhanapercona/percona-test-blog-repo/blob/tools/tools/data/wp-categories.txt) on the `tools` branch.
 
 | Group | Categories |
 | --- | --- |
@@ -124,10 +124,12 @@ The id is lowercase with hyphens: `name-surname`. Not `name_surname`, not `name.
 
 The pull request does both for you: the first comment links to a preview, and the Feed check turns red if a file is wrong.
 
-To check on your computer, install [Hugo](https://gohugo.io/) 0.168 or newer and Python 3:
+To check on your computer, install [Hugo](https://gohugo.io/) 0.168 or newer and Python 3, then get the tooling from the `tools` branch:
 
 ```bash
-make -C tools serve    # preview at http://localhost:1314/
+git fetch https://github.com/fhanapercona/percona-test-blog-repo.git tools
+git archive FETCH_HEAD tools | tar -x   # puts the tooling in tools/ (git ignores it here)
+make -C tools serve    # preview at http://localhost:1314/ , drafts included
 make -C tools check    # the same check the pull request runs
 ```
 
@@ -135,11 +137,11 @@ The check catches a missing author page, a malformed author id, a category that 
 
 ## Review
 
-- Three approvals from people who know the subject. Ask them, or wait for the blog team to find reviewers.
+- Review by people who know the subject. Ask them, or wait for the blog team to find reviewers. The blog team merges.
 - Fix comments by pushing to the same branch. The preview updates.
 - No reviewers, or declined: close the pull request and try another post.
 
 ## After publication
 
 - The first few days: change the post in a new pull request on `fix/<post-id>`.
-- After that, the blog team may polish the post in WordPress, and the repository stops updating it. [Open an issue](https://github.com/dbazhenov/percona-test-blog-repo/issues/new) with a link to the post and what should change.
+- After that, the blog team may polish the post in WordPress. From the first edit in WordPress, the repository stops updating that post. [Open an issue](https://github.com/fhanapercona/percona-test-blog-repo/issues/new) with a link to the post and what should change.
