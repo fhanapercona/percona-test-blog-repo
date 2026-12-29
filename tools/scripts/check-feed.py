@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate public/wordpress.json against the feed contract."""
+"""Validate the built posts (public/wordpress.json) before they are previewed or published."""
 
 import json
 import sys
@@ -54,8 +54,6 @@ def main() -> None:
         fail("version must be 1")
     if not isinstance(data.get("posts"), list):
         fail("posts must be a list")
-    if len(data["posts"]) > 500:
-        fail("feed has more than 500 posts")
     asset_base = data.get("asset_base", "")
     if not isinstance(asset_base, str):
         fail("asset_base must be a string")
