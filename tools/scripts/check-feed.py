@@ -109,7 +109,7 @@ def main() -> None:
             fail(f"{post_id} has empty html")
         for category in post["categories"]:
             if category not in allowed:
-                fail(f"{post_id} uses unknown category {category!r}. Use a name from tools/data/wp-categories.txt, or open an issue to add one.")
+                fail(f"{post_id} uses unknown category {category!r}. It is not a WordPress category. Use a name from the list in CONTRIBUTING.md (Categories), or ask in the pull request for a new one.")
         unknown = [tag for tag in post["tags"] if tag.lower() not in allowed_tags]
         if unknown:
             print(f"WARN {post_id}: not in tools/data/wp-tags.txt, will be left out: {', '.join(unknown)}")

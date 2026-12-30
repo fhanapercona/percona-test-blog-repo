@@ -1,35 +1,34 @@
-# Category names exactly as they exist on percona.com/blog.
-# The sync plugin does not create categories. A post category missing in
-# WordPress is skipped and reported; the post is still imported.
-# Each name here has a page at percona.com/blog/category/<slug>/.
+# Category names exactly as they exist on percona.com/blog (WordPress).
+# The check fails on any other name, and publishing never creates a category.
+# To add one: create it in WordPress first, then add it here in a pull request
+# to the tools branch, and list it in CONTRIBUTING.md on main.
 # Lines starting with # are comments.
 
-# Databases
+# Databases and tools
 MySQL
 MariaDB
 PostgreSQL
 MongoDB
 Valkey
-
-# Percona products
-Percona Server for MySQL
-XtraDB Cluster (PXC)
-Xtrabackup
-Percona Monitoring and Management
 ProxySQL
+
+# Percona
 Percona Software
 Percona Services
+Percona Platform
+Percona Announcements
+Percona Events
+Percona Live
+Webinars
 
 # Topics
-Kubernetes
-Operator
-Cloud
-Security
-Monitoring
 Benchmarks
-AI & Vector
-Storage Engine
-Open Source
+Cloud
+Database Trends
+Hardware and Storage
 Insight for DBAs
 Insight for Developers
-Database Trends
+Monitoring
+Open Source
+Security
+Storage Engine
