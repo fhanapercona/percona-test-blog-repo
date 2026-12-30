@@ -9,7 +9,6 @@ authors:
   - nora-community
 categories:
   - PostgreSQL
-  - AI & Vector
 tags:
   - AI
   - Community

@@ -140,16 +140,16 @@ These are the categories that exist on percona.com/blog. Copy the name exactly a
 
 | Group | Categories |
 | --- | --- |
-| Databases | MySQL, MariaDB, PostgreSQL, MongoDB, Valkey |
-| Percona products | Percona Server for MySQL, XtraDB Cluster (PXC), Xtrabackup, Percona Monitoring and Management, ProxySQL, Percona Software, Percona Services |
-| Topics | Kubernetes, Operator, Cloud, Security, Monitoring, Benchmarks, AI & Vector, Storage Engine, Open Source, Insight for DBAs, Insight for Developers, Database Trends |
+| Databases and tools | MySQL, MariaDB, PostgreSQL, MongoDB, Valkey, ProxySQL |
+| Percona | Percona Software, Percona Services, Percona Platform, Percona Announcements, Percona Events, Percona Live, Webinars |
+| Topics | Benchmarks, Cloud, Database Trends, Hardware and Storage, Insight for DBAs, Insight for Developers, Monitoring, Open Source, Security, Storage Engine |
 
 - Start with the database. Almost every post has one, and it is the section most readers browse.
-- Add a product if the post is about a Percona product, for example `Percona Server for MySQL` or `Percona Monitoring and Management`.
-- Add a topic only if the whole post is about it: a benchmark goes to `Benchmarks`, a post on running the database in Kubernetes goes to `Kubernetes`.
+- Add a Percona category if the post is about Percona's software, services or an event, for example `Percona Software` or `Percona Live`.
+- Add a topic only if the whole post is about it: a benchmark goes to `Benchmarks`, a post on running the database in the cloud goes to `Cloud`.
 - One to three categories is enough. A post filed everywhere is hard to find anywhere.
 - If the post compares two databases, list both.
-- If nothing fits, do not invent a name. The import does not create categories, so the post would land without one. Ask in the pull request, and the category can be added to the site first.
+- If nothing fits, do not invent a name: any other name fails the check, and the blog team is notified. Ask in the pull request. The team creates the category in WordPress and adds it to the list, and then your check passes.
 
 The front matter of a post about upgrading PostgreSQL with the Percona Operator:
 
