@@ -60,7 +60,7 @@ images:
 | `authors` | Yes | Author ids from `authors/`, not display names. A `percona` post lists only `staff` authors. |
 | `categories` | Yes | One to three names from the list below. |
 | `tags` | No | Two to five tags from the list. See below. |
-| `images` | Yes | The cover first. Only this picture becomes the featured image; pictures in the text do not. If you have no cover, leave `images` out and say so in the pull request; the team will make one. |
+| `images` | Yes | The cover first. It becomes the featured image, which is also the thumbnail in the blog list. If you have no cover, leave `images` out: the first picture in the text becomes the featured image instead. |
 
 To take a published post down, set `draft: true` and keep the file. Deleting the file leaves the post on the blog.
 

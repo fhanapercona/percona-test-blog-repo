@@ -102,7 +102,7 @@ If this is your first post, add an author page too: `authors/<your-id>/index.md`
 | `authors` | Yes | Author ids from `authors/`, not display names. |
 | `categories` | Yes | One to three names from the category list in the next section. |
 | `tags` | No | A few words that help readers find related posts. See the next section. |
-| `images` | Yes | Files next to the post. The first one is the cover, 1200×630. |
+| `images` | Yes | Files next to the post. The first one is the cover, 1200×630. It becomes the featured image and the thumbnail in the blog list. Without a cover, the first picture in the text is used. |
 
 The front matter of this post:
 
