@@ -30,7 +30,8 @@ Rules:
     Other tags are reported and left out. The script never creates a tag.
   - Images are uploaded to the Media Library once and linked from the body. The
     file name carries a hash of the image, so a replaced image is uploaded again.
-  - The featured image is the one named in the front matter, never a body image.
+  - The featured image is the cover named in the front matter. Without a cover,
+    the first picture in the text becomes the featured image.
   - keep_date: true sends the date from git. Without it WordPress sets the date.
   - The author-type taxonomy is filled from the type of the authors.
   - Every git author gets a WordPress profile (name, bio, one link, photo);
@@ -300,9 +301,15 @@ def sync(post, lk):
     for src in sorted(set(re.findall(r'src="(/[^"]+)"', html))):
         _, url = lk.upload(pid, src)
         html = html.replace(f'src="{src}"', f'src="{url}"')
-    featured = lk.upload(pid, post["image"])[0] if post.get("image") else 0
-
     notes = []
+    first_picture = re.search(r'<img\b[^>]*\bsrc="(/[^"]+)"', post["html"])
+    if post.get("image"):
+        featured = lk.upload(pid, post["image"])[0]
+    elif first_picture:
+        featured = lk.upload(pid, first_picture.group(1))[0]
+        notes.append("no cover, first picture in the text used as featured image")
+    else:
+        featured = 0
     cats = []
     for c in post["categories"]:
         if c in lk.categories:
