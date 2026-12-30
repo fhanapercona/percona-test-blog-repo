@@ -33,12 +33,13 @@ Rules:
   - The featured image is the cover named in the front matter. Without a cover,
     the first picture in the text becomes the featured image.
   - keep_date: true sends the date from git. Without it WordPress sets the date.
-  - The author-type taxonomy is filled from the type of the authors.
-  - The first author becomes the post author. A profile the publisher created
-    follows git (name, bio, long bio, one link, photo). An existing account is
-    never overwritten: only its empty fields are filled.
-  - A staff author must match an existing @percona.com account (by slug,
-    first.last@percona.com or WP_AUTHOR_MAP); otherwise the post is not published.
+  - Every post from git gets the community author type. The type and origin
+    fields in git do not change that.
+  - The first author becomes the post author. A git author is linked only to an
+    account the publisher created or to one mapped in WP_AUTHOR_MAP. An author id
+    that belongs to another existing account stops the post.
+  - A created profile follows git (name, bio, long bio, one link, photo). A mapped
+    account is never overwritten: only its empty fields are filled.
   - Several authors are stored through the Co-Authors Plus API, in git order.
   - The body is wrapped in a Custom HTML block so the block editor keeps it.
 """
@@ -68,7 +69,8 @@ DRY = os.environ.get("DRY_RUN", "1") != "0"
 STATUS_NEW = os.environ.get("WP_STATUS", "publish")
 DEFAULT_AUTHOR = int(os.environ.get("WP_DEFAULT_AUTHOR") or 0)
 CREATE_AUTHORS = os.environ.get("WP_CREATE_AUTHORS", "1") != "0"
-AUTHOR_TYPE = {"staff": "percona", "community": os.environ.get("WP_COMMUNITY_TYPE") or "community"}
+# Every post from git is a community post, whatever the author page or post says.
+COMMUNITY_TYPE = os.environ.get("WP_COMMUNITY_TYPE") or "community"
 AUTHOR_MAP = dict(
     (k.strip(), int(v)) for k, v in
     (line.split("=", 1) for line in os.environ.get("WP_AUTHOR_MAP", "").splitlines()
@@ -180,27 +182,26 @@ class Lookup:
     def user(self, author):
         """Find or create the WordPress user for a git author.
 
-        A profile the publisher created (email ...@users.percona.invalid) follows git.
-        Any other account belongs to the site: only its empty fields are filled.
-        A staff author must match an existing @percona.com account.
+        A git author is linked only to an account the publisher created
+        (email ...@users.percona.invalid) or to one mapped in WP_AUTHOR_MAP.
+        A created profile follows git; a mapped account only gets empty fields filled.
         """
         slug = author.get("slug", "")
         if slug in self.users:
             return self.users[slug]
-        staff = author.get("type") == "staff"
         uid, note = AUTHOR_MAP.get(slug, 0), ""
-        if not uid:
-            hits = api("GET", "users", params={"slug": slug, "context": "edit", "_fields": "id"})
-            uid = hits[0]["id"] if hits else 0
-        if not uid and staff:
-            email = slug.replace("-", ".") + "@percona.com"
-            hits = [u for u in api("GET", "users", params={"search": email, "context": "edit", "_fields": "id,email"})
-                    if u.get("email", "").lower() == email]
-            uid = hits[0]["id"] if hits else 0
-        current = api("GET", f"users/{uid}", params={"context": "edit"}) if uid else {}
-        if staff and slug not in AUTHOR_MAP and not current.get("email", "").lower().endswith("@percona.com"):
-            raise WPError(f"staff author '{slug}' has no Percona account in WordPress (no @percona.com user); "
-                          "the post is not published. Set type: community, or map the author in WP_AUTHOR_MAP.")
+        current = {}
+        if uid:
+            current = api("GET", f"users/{uid}", params={"context": "edit"})
+        else:
+            hits = api("GET", "users", params={"slug": slug, "context": "edit"})
+            if hits:
+                if not hits[0].get("email", "").lower().endswith("@users.percona.invalid"):
+                    # Never attach a git author to an account the site already had
+                    # (an employee, an editor): anyone could claim that id.
+                    raise WPError(f"author id '{slug}' belongs to an existing WordPress account that git does not manage; "
+                                  "the post is not published. Pick another id, or a maintainer maps it in WP_AUTHOR_MAP.")
+                uid, current = hits[0]["id"], hits[0]
 
         name = author.get("name") or slug
         first, _, last = name.partition(" ")
@@ -373,11 +374,10 @@ def sync(post, lk):
 
     coauthors = [lk.nicenames[a["slug"]] for a, uid in zip(post["authors"], user_ids) if uid]
     types = []
-    for term in dict.fromkeys(AUTHOR_TYPE[a["type"]] for a in post["authors"]):
-        if term in lk.author_types:
-            types.append(lk.author_types[term])
-        else:
-            notes.append(f"author type '{term}' missing in WordPress")
+    if COMMUNITY_TYPE in lk.author_types:
+        types.append(lk.author_types[COMMUNITY_TYPE])
+    else:
+        notes.append(f"author type '{COMMUNITY_TYPE}' missing in WordPress")
 
     h = fingerprint(post["title"], post["excerpt"], html)
     payload = {"categories": cats, "tags": tags, "author": author}
