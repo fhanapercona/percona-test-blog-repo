@@ -68,7 +68,7 @@ Cursor, Claude Code, and similar agents read [AGENTS.md](AGENTS.md) (Claude Code
 - **Publish again by hand** from Actions → Publish to WordPress (API) → Run workflow. Give post ids, or leave them empty for every post. *Dry run* shows what would change and writes nothing.
 - **Edits in WordPress win.** Once a post is edited in WordPress, later changes in the repository skip it, and the publish log says `skipped`.
 - **Take a post down** with `draft: true` in a pull request. The post goes back to draft in WordPress. Deleting the file does not remove the post.
-- **Categories** come from [`tools/data/wp-categories.txt`](https://github.com/fhanapercona/percona-test-blog-repo/blob/tools/tools/data/wp-categories.txt) on the `tools` branch. A new category has to exist in WordPress first, then be added there.
+- **Categories** are listed in [CONTRIBUTING.md](CONTRIBUTING.md#categories) and checked against [`tools/data/wp-categories.txt`](https://github.com/fhanapercona/percona-test-blog-repo/blob/tools/tools/data/wp-categories.txt) on the `tools` branch, which matches the categories in WordPress. Any other name fails the pull request check and the blog team gets a comment. A new category is created in WordPress first, then added to both lists.
 
 ## What is in this repository
 

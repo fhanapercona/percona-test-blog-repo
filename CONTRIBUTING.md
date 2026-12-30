@@ -66,15 +66,17 @@ To take a published post down, set `draft: true` and keep the file. Deleting the
 
 ## Categories
 
-Copy the name exactly. The list lives in [`tools/data/wp-categories.txt`](https://github.com/fhanapercona/percona-test-blog-repo/blob/tools/tools/data/wp-categories.txt) on the `tools` branch.
+Use one to three of these names, copied exactly. They are the categories that exist on percona.com/blog. Any other name fails the check on your pull request, and the blog team is notified.
 
 | Group | Categories |
 | --- | --- |
-| Databases | MySQL, MariaDB, PostgreSQL, MongoDB, Valkey |
-| Percona products | Percona Server for MySQL, XtraDB Cluster (PXC), Xtrabackup, Percona Monitoring and Management, ProxySQL, Percona Software, Percona Services |
-| Topics | Kubernetes, Operator, Cloud, Security, Monitoring, Benchmarks, AI & Vector, Storage Engine, Open Source, Insight for DBAs, Insight for Developers, Database Trends |
+| Databases and tools | MySQL, MariaDB, PostgreSQL, MongoDB, Valkey, ProxySQL |
+| Percona | Percona Software, Percona Services, Percona Platform, Percona Announcements, Percona Events, Percona Live, Webinars |
+| Topics | Benchmarks, Cloud, Database Trends, Hardware and Storage, Insight for DBAs, Insight for Developers, Monitoring, Open Source, Security, Storage Engine |
 
-Start with the database. Add a product or a topic only if the post is about it. If nothing fits, do not invent a name; ask in the pull request.
+Start with the database. Add a Percona category or a topic only if the post is about it.
+
+If nothing fits, do not invent a name. Ask in the pull request. The blog team creates the category in WordPress and adds it to the list; then your check passes. The list the check uses is [`tools/data/wp-categories.txt`](https://github.com/fhanapercona/percona-test-blog-repo/blob/tools/tools/data/wp-categories.txt) on the `tools` branch.
 
 ## Tags
 

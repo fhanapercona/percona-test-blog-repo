@@ -10,7 +10,6 @@ authors:
   - daniil-bazhenov
 categories:
   - PostgreSQL
-  - Kubernetes
 tags:
   - PostgreSQL
   - GitHub
