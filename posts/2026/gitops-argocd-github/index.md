@@ -287,3 +287,5 @@ In the next posts, we’ll deploy [the PostgreSQL cluster](https://percona.commu
 Stay tuned!
 
 This paragraph was added in a test of the author profile rules.
+
+A second paragraph added in the all-community test.
