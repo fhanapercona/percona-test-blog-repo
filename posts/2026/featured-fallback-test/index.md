@@ -3,7 +3,7 @@ title: "Test: featured image from the first picture"
 id: featured-fallback-test
 date: "2026-12-30T12:00:00+00:00"
 draft: false
-origin: percona
+origin: community
 description: "A post without a cover. The first picture in the text should become the featured image."
 authors:
   - marta-lis
