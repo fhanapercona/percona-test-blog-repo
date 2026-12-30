@@ -34,9 +34,11 @@ Rules:
     the first picture in the text becomes the featured image.
   - keep_date: true sends the date from git. Without it WordPress sets the date.
   - The author-type taxonomy is filled from the type of the authors.
-  - Every git author gets a WordPress profile (name, bio, one link, photo);
-    the first author becomes the post author. A staff author is matched by
-    first.last@percona.com before a new user is created.
+  - The first author becomes the post author. A profile the publisher created
+    follows git (name, bio, long bio, one link, photo). An existing account is
+    never overwritten: only its empty fields are filled.
+  - A staff author must match an existing @percona.com account (by slug,
+    first.last@percona.com or WP_AUTHOR_MAP); otherwise the post is not published.
   - Several authors are stored through the Co-Authors Plus API, in git order.
   - The body is wrapped in a Custom HTML block so the block editor keeps it.
 """
@@ -176,27 +178,40 @@ class Lookup:
         return self.tags[name]
 
     def user(self, author):
-        """Find or create the WordPress user for a git author and refresh the profile."""
+        """Find or create the WordPress user for a git author.
+
+        A profile the publisher created (email ...@users.percona.invalid) follows git.
+        Any other account belongs to the site: only its empty fields are filled.
+        A staff author must match an existing @percona.com account.
+        """
         slug = author.get("slug", "")
         if slug in self.users:
             return self.users[slug]
+        staff = author.get("type") == "staff"
         uid, note = AUTHOR_MAP.get(slug, 0), ""
         if not uid:
             hits = api("GET", "users", params={"slug": slug, "context": "edit", "_fields": "id"})
             uid = hits[0]["id"] if hits else 0
-        if not uid and author.get("type") == "staff":
+        if not uid and staff:
             email = slug.replace("-", ".") + "@percona.com"
             hits = [u for u in api("GET", "users", params={"search": email, "context": "edit", "_fields": "id,email"})
                     if u.get("email", "").lower() == email]
             uid = hits[0]["id"] if hits else 0
+        current = api("GET", f"users/{uid}", params={"context": "edit"}) if uid else {}
+        if staff and slug not in AUTHOR_MAP and not current.get("email", "").lower().endswith("@percona.com"):
+            raise WPError(f"staff author '{slug}' has no Percona account in WordPress (no @percona.com user); "
+                          "the post is not published. Set type: community, or map the author in WP_AUTHOR_MAP.")
+
         name = author.get("name") or slug
         first, _, last = name.partition(" ")
-        profile = {"name": name, "first_name": first, "last_name": last, "nickname": name}
-        if plain(author.get("bio")):
-            profile["description"] = plain(author["bio"])
+        bio = plain(author.get("bio"))
         link = author.get("github") or author.get("linkedin")
+        wanted = {"name": name, "first_name": first, "last_name": last, "nickname": name}
+        if bio:
+            wanted["description"] = bio
         if link:
-            profile["url"] = link
+            wanted["url"] = link
+
         if not uid:
             if not CREATE_AUTHORS:
                 self.users[slug] = 0
@@ -204,14 +219,29 @@ class Lookup:
             if DRY:
                 self.users[slug] = -1
                 return -1
-            uid = api("POST", "users", dict(profile, username=slug, slug=slug, roles=["author"],
+            uid = api("POST", "users", dict(wanted, username=slug, slug=slug, roles=["author"],
                                             email=f"blog-author.{slug}@users.percona.invalid",
                                             password=secrets.token_urlsafe(24)))["id"]
             note = "created"
+            current = api("GET", f"users/{uid}", params={"context": "edit"})
+        managed = note == "created" or current.get("email", "").lower().endswith("@users.percona.invalid")
+
+        if managed:
+            profile = dict(wanted)
+        else:
+            # Fill only what is empty; never overwrite what the site already has.
+            profile = {k: v for k, v in wanted.items()
+                       if k not in ("name", "nickname") and not str(current.get(k) or "").strip()}
+        has_avatar = bool((current.get("simple_local_avatar") or {}).get("media_id"))
+        acf = current.get("acf") if isinstance(current.get("acf"), dict) else {}
+        long_bio_open = "long_bio" in acf
+        if bio and long_bio_open and (managed or not str(acf.get("long_bio") or "").strip()):
+            profile["acf"] = {"long_bio": bio}
+
         # An existing account can have another nicename. Co-Authors Plus needs the real one.
-        self.nicenames[slug] = slug if note else api("GET", f"users/{uid}", params={"context": "edit", "_fields": "slug"})["slug"]
+        self.nicenames[slug] = current.get("slug") or slug
         if not DRY:
-            if author.get("image") and self.avatar_field:
+            if author.get("image") and self.avatar_field and (managed or not has_avatar):
                 try:
                     media_id = self.upload(f"author-{slug}", author["image"])[0]
                     # Simple Local Avatars only accepts an image uploaded by that user.
@@ -219,9 +249,16 @@ class Lookup:
                     profile["simple_local_avatar"] = {"media_id": media_id}
                 except WPError:
                     pass
-            api("POST", f"users/{uid}", profile)
+            if profile:
+                api("POST", f"users/{uid}", profile)
         self.users[slug] = uid
-        self.notes.append(f"author {slug} {note or 'updated'} (user {uid})")
+        filled = ", ".join(k if k != "acf" else "long_bio" for k in profile) or "nothing"
+        if note:
+            self.notes.append(f"author {slug} created (user {uid})")
+        elif managed:
+            self.notes.append(f"author {slug} updated from git (user {uid})")
+        else:
+            self.notes.append(f"author {slug} is an existing account (user {uid}): kept, filled {filled}")
         return uid
 
     def upload(self, post_id, web_path):
