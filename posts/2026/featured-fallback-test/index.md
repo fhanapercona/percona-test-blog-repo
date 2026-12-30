@@ -6,7 +6,7 @@ draft: false
 origin: percona
 description: "A post without a cover. The first picture in the text should become the featured image."
 authors:
-  - filip-hanaczewski
+  - marta-lis
 categories:
   - Open Source
 tags:
