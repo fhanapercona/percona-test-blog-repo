@@ -285,3 +285,5 @@ We’ve prepared everything to launch our GitOps-powered infrastructure:
 In the next posts, we’ll deploy [the PostgreSQL cluster](https://percona.community/blog/2025/07/22/gitops-journey-part-2-deploying-postgresql-with-gitops-and-argocd/), [the demo app](https://percona.community/blog/2025/07/22/gitops-journey-part-3-deploying-a-load-generator-and-connecting-to-postgresql/), and add [Coroot monitoring](https://percona.community/blog/2025/07/22/gitops-journey-part-4-observability-and-monitoring-with-coroot-in-kubernetes/). 
 
 Stay tuned!
+
+This paragraph was added in a test of the author profile rules.
