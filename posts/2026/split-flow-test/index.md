@@ -8,6 +8,7 @@ description: "A test post that checks the whole publishing flow after the toolin
 authors:
   - marta-lis
 categories:
+  - Kubernetes
   - Open Source
 tags:
   - GitHub
