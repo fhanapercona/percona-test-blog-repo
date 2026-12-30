@@ -122,6 +122,21 @@ A few sentences about you. This is the bio under your posts.
 
 The id is lowercase with hyphens: `name-surname`. Not `name_surname`, not `name.surname`, no capitals. `type` is `staff` for Perconians and `community` for everyone else. The portrait is a square of about 400px next to `index.md`.
 
+What reaches your WordPress profile:
+
+| From the author page | WordPress profile |
+| --- | --- |
+| `name` | Display name, first and last name |
+| The text below the front matter | Bio and Long Bio |
+| `github`, or `linkedin` if there is no GitHub | Website link |
+| `image` | Profile photo |
+| `type` | The Percona Staff or Percona Community shield on your posts |
+
+- **Community authors** get a new WordPress profile with the first post. Later changes to the author page update it.
+- **Perconians** already have a WordPress account. It is never overwritten: only fields that are still empty are filled. To change your profile, edit it in WordPress or ask the blog team.
+- `type: staff` works only for Perconians with a WordPress account on their `@percona.com` address. Otherwise the post is not published and the blog team sees why.
+- `role`, `company` and a second link are kept in git only.
+
 ## Check and preview
 
 The pull request does both for you: the first comment links to a preview, and the Feed check turns red if a file is wrong.
