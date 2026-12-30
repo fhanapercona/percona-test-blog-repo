@@ -55,7 +55,7 @@ images:
 | `date` | Yes | Any time near today. It is only for the preview. The real date is set when the post is published. |
 | `keep_date` | No | `true` only for an older post moved here from another blog. It is published with the `date` above instead of today's. |
 | `draft` | Yes | `false` to publish. `true` keeps the post off the blog. |
-| `origin` | Yes | `percona` for Perconians, `community` for community authors. |
+| `origin` | Yes | `percona` for Perconians, `community` for community authors. It is only checked here: every post from git is published on the blog as a community post. |
 | `description` | No | One or two sentences for the post list. Without it, the first paragraph is used. |
 | `authors` | Yes | Author ids from `authors/`, not display names. A `percona` post lists only `staff` authors. |
 | `categories` | Yes | One to three names from the list below. |
@@ -120,7 +120,7 @@ image: avatar.png
 A few sentences about you. This is the bio under your posts.
 ```
 
-The id is lowercase with hyphens: `name-surname`. Not `name_surname`, not `name.surname`, no capitals. `type` is `staff` for Perconians and `community` for everyone else. The portrait is a square of about 400px next to `index.md`.
+The id is lowercase with hyphens: `name-surname`. Not `name_surname`, not `name.surname`, no capitals. `type` is `staff` for Perconians and `community` for everyone else; it is only checked here and does not change how your posts appear. The portrait is a square of about 400px next to `index.md`.
 
 What reaches your WordPress profile:
 
@@ -130,11 +130,11 @@ What reaches your WordPress profile:
 | The text below the front matter | Bio and Long Bio |
 | `github`, or `linkedin` if there is no GitHub | Website link |
 | `image` | Profile photo |
-| `type` | The Percona Staff or Percona Community shield on your posts |
+| Every post from git | The Percona Community shield, whatever `type` or `origin` says |
 
 - **Community authors** get a new WordPress profile with the first post. Later changes to the author page update it.
-- **Perconians** already have a WordPress account. It is never overwritten: only fields that are still empty are filled. To change your profile, edit it in WordPress or ask the blog team.
-- `type: staff` works only for Perconians with a WordPress account on their `@percona.com` address. Otherwise the post is not published and the blog team sees why.
+- **Perconians** get the same git profile as everyone else. Only the blog team can link an author id to an existing WordPress account; a linked account is never overwritten, only its empty fields are filled.
+- Your author id must not belong to an existing WordPress account (for example an employee's). If it does, the post is not published: pick another id, or ask the blog team.
 - `role`, `company` and a second link are kept in git only.
 
 ## Check and preview

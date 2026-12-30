@@ -74,7 +74,7 @@ images:
 - `date`: any time near today. It is only for the preview. The real date is written when the post is published.
 - `keep_date: true`: only for an older post moved here from another blog. It keeps the original `date`. Leave it out of a new post.
 - `draft: false` for a post that should be published.
-- `origin`: follows the author, not the topic. A `staff` author writes `percona` posts, a `community` author writes `community` posts.
+- `origin`: follows the author, not the topic. A `staff` author writes `percona` posts, a `community` author writes `community` posts. Publishing ignores it: every post from git becomes a community post on the blog.
 - `description`: one or two sentences. The author's opening lines, lightly trimmed, are fine.
 - `authors`: author ids, not display names. A `percona` post lists only `staff` authors.
 - `categories`: one to three names, copied exactly from the Categories list in [CONTRIBUTING.md](CONTRIBUTING.md). Any other name fails the check. Start with the database, then a Percona product or a topic if the post is about one. Do not invent a name. If nothing fits, say so in the pull request.
